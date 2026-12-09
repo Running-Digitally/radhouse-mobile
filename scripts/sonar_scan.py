@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 ORIGINS = {"https://github.com/Running-Digitally/radhouse-mobile.git", "git@github.com:Running-Digitally/radhouse-mobile.git"}
-SERVER = "https://sonarqube.satishsurath.com"
+SERVER = os.environ.get("RADHOUSE_SONAR_URL", "https://sonarqube.example.invalid")
 ROOT = Path(__file__).resolve().parents[1]
 
 

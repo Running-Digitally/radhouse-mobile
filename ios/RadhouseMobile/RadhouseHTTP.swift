@@ -4,8 +4,9 @@ import Security
 import WebKit
 import UserNotifications
 
-private let appHost = "radhouse.sati.sh"
-private let appOrigin = "https://radhouse.sati.sh"
+// Synthetic placeholder endpoints — replace with your deployment values before building.
+private let appHost = "radhouse.example.test"
+private let appOrigin = "https://radhouse.example.test"
 
 @objc(RadhouseHTTP)
 class RadhouseHTTP: NSObject {

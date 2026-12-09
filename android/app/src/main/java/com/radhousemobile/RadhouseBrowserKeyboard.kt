@@ -42,7 +42,7 @@ class RadhouseBrowserKeyboard(context: ReactApplicationContext) : ReactContextBa
   private fun available(web: WebView) = web.isAttachedToWindow && web.isShown && web.hasWindowFocus()
 
   private companion object {
-    val ROOT = Regex("https://radhouse\\.sati\\.sh/mobile/browser\\?tab=[0-9a-fA-F-]{36}")
+    val ROOT = Regex("https://radhouse\\.example\\.test/mobile/browser\\?tab=[0-9a-fA-F-]{36}")
     const val SHOW = """(function(){
       window.RadhouseMobileBrowser?.command({action:'keyboard'});
       let field = document.activeElement;

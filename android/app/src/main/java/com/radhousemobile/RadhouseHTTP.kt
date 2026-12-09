@@ -15,8 +15,9 @@ import java.security.SecureRandom
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
-private const val APP_HOST = "radhouse.sati.sh"
-private const val ORIGIN = "https://radhouse.sati.sh"
+// Synthetic placeholder endpoints — replace with your deployment values before building.
+private const val APP_HOST = "radhouse.example.test"
+private const val ORIGIN = "https://radhouse.example.test"
 
 class RadhouseHTTP(context: ReactApplicationContext) : ReactContextBaseJavaModule(context) {
   override fun getName() = "RadhouseHTTP"

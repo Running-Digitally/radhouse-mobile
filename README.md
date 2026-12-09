@@ -1,5 +1,52 @@
 # Radhouse Mobile
 
+> [!IMPORTANT]
+> **Status: Frozen Companion Prototype (December 2026)**
+>
+> Under Radhouse Path A ("Hardened Hermes"), active native mobile development is
+> frozen in this repository. Self-hosting a native iOS/Android companion app
+> requires each operator to own Apple Developer / Firebase / APNs / Google Play
+> signing keys, bundle identifiers, and push certificates—creating an APNs/FCM
+> bundle-ID self-hosting trap.
+>
+> **Recommended mobile access for self-hosters:**
+> - Use the responsive **Radhouse web workspace and installable PWA** served
+>   directly from your own domain (zero App Store or bundle-ID lock-in), or
+> - Use the official **Hermes Mobile** app for standalone Hermes Agent access.
+>
+> This repository remains public as an archived, tested reference prototype
+> (`npm run quality` passing against synthetic placeholders).
+
+## Configuring if building from source
+
+All deployment-specific endpoints in this repository use synthetic placeholders
+(`https://radhouse.example.test`, `https://access.example.test`, `'0'.repeat(64)`).
+Before building a private native binary for your own deployment, configure:
+
+- **TypeScript auth & origin constants** (`src/auth/transfer.ts`): replace
+  `ORIGIN`, `ISSUER`, and `AUDIENCE` with your Radhouse origin, Cloudflare
+  Access issuer URL, and Access application audience tag.
+- **Native HTTPS allowlist & browser bridge origin**: update `appHost` and
+  `appOrigin` in `ios/RadhouseMobile/RadhouseHTTP.swift`, `APP_HOST` and
+  `ORIGIN` in `android/app/src/main/java/com/radhousemobile/RadhouseHTTP.kt`,
+  and the `ROOT` regex in
+  `android/app/src/main/java/com/radhousemobile/RadhouseBrowserKeyboard.kt` to
+  match your `ORIGIN`.
+- **Bundle / application IDs and push scope**: replace the reference bundle ID
+  (`com.runningdigitally.radhouse`) across `PRODUCT_BUNDLE_IDENTIFIER` in
+  `ios/RadhouseMobile.xcodeproj/project.pbxproj`, `namespace` and
+  `applicationId` in `android/app/build.gradle` (plus Kotlin `package`
+  declarations), Keychain service names in `src/auth/native.ts` and
+  `src/notifications/nativeConnection.ts`, your gitignored Firebase client
+  configs (`ios/RadhouseMobile/GoogleService-Info.plist` and
+  `android/app/google-services.json`), and the matching `app_id` configured in
+  `radhouse` (`src/radhouse/chat/push_fcm.py`).
+- **Optional SonarQube scan target**: set `RADHOUSE_SONAR_URL` in the
+  environment before invoking `scripts/sonar_scan.py` (defaults to
+  `https://sonarqube.example.invalid`).
+
+---
+
 Native iPhone and Android companion for Radhouse, built with React Native and
 TypeScript. The first executable slice is an explicitly labelled development
 preview with native Chat, Library, Browser, Terminal and Settings screens.

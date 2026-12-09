@@ -1,10 +1,10 @@
 import nacl from 'tweetnacl';
 import { decodeBase64, encodeUTF8 } from 'tweetnacl-util';
 import { SessionError } from './types';
-export const ORIGIN = 'https://radhouse.sati.sh';
-export const ISSUER = 'https://satishsurath.cloudflareaccess.com';
-export const AUDIENCE =
-  '32606a7cb38e9e8e9927b87629919207a5fc15acbbf2cf5f07db2523f30cb01f';
+// Synthetic placeholder endpoints — replace with your deployment values before building.
+export const ORIGIN = 'https://radhouse.example.test';
+export const ISSUER = 'https://access.example.test';
+export const AUDIENCE = '0'.repeat(64);
 export function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new SessionError('invalid');
